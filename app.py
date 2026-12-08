@@ -26,6 +26,13 @@ def delete(id):
     db.session.delete(delete_task)
     db.session.commit()
     return redirect('/')
+@app.route("/update/<int:id>", methods=["POST"])
+def update(id):
+    task = Todo.query.get(id)
+    task.title = request.form["title"]
+    task.details = request.form["details"]
+    db.session.commit()
+    return redirect("/")
 
 
 

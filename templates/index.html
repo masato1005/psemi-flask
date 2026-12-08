@@ -11,15 +11,19 @@
  </form>
 </div>
 {% for task in tasks %}
- <div class="task">
- <h2> タイトル : {{ task.title }}</h2>
- <p> 詳細 : {{ task.details }}</p>
- </div>
-{% endfor %}
-{% for task in tasks %}
- <div class="task">
- <h2> タイトル : {{ task.title }}</h2>
+  <h2> タイトル : {{ task.title }}</h2>
   <p> 詳細 : {{ task.details }}</p>
+ <div class="task"></div>
+  <form action="/update/{{  task.id  }}" method="POST">
+  <label for="title">Title</label>
+ <input type="text" name="title" />
+ <label for="details">Details</label>
+ <input type="text" name="details" />
+ <input type="submit" value="Update" />
+</form>
+ </div>
+ <div class="task">
+
  <a href="/delete/{{ task.id }}" role="button">Delete</a>
  </div>
 {% endfor %}
